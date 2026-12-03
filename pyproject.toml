@@ -1,0 +1,19 @@
+[project]
+name = "dbt-duckdb-pipeline-29-11-2025"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "OLAOMO FAVOUR FIYINFOLUWA", email = "123953266+olaomofavour@users.noreply.github.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "dbt>=2.0.13",
+]
+
+[project.scripts]
+dbt-duckdb-pipeline-29-11-2025 = "dbt_duckdb_pipeline_29_11_2025:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
