@@ -1,0 +1,62 @@
+version: 2
+
+sources:
+  - name: raw
+    tables:
+      - name: Job_Postings
+        description: one row per job posting scrape
+        config:
+          external_location: '../data/raw/raw_job_postings_*.parquet'
+  
+models:
+  - name: Job_postings
+    description: Cleaned postings data, one row per job posting scrape
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: job_id
+        description: Unique identifier for the job posting
+      - name: job_title
+        description: Title of the advertised role
+      - name: company_name
+        description: Name of the hiring company
+      - name: job_location
+        description: Geographic location of the job
+      - name: job_via
+        description: Job board or platform where the posting was sourced
+      - name: job_schedule_type
+        description: Employment schedule type (e.g., Full-time, Contract)
+      - name: job_work_from_home
+        description: Boolean indicator for remote work eligibility
+      - name: search_date
+        description: Date the job posting was scraped
+      - name: search_term
+        description: Search query used to retrieve the job posting
+  
+  - name: jobs_per_month
+    description: Monthly aggregated count of job postings broken down by role
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: month
+        description: Calendar month and year of the job postings
+      - name: role
+        description: Job role or search category
+      - name: posting
+        description: Total number of job postings recorded for that month and role
+
+  - name: top_locations
+    description: Aggregated count of job postings ranked by geographic location
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: location
+        description: City, state, or region of the job posting
+      - name: posting
+        description: Total number of job postings recorded in that location
