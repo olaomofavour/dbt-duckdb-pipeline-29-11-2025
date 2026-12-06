@@ -20,6 +20,8 @@ models:
         description: Unique identifier for the job posting
       - name: job_title
         description: Title of the advertised role
+        data_tests:
+          - not_null
       - name: company_name
         description: Name of the hiring company
       - name: job_location
@@ -60,3 +62,21 @@ models:
         description: City, state, or region of the job posting
       - name: posting
         description: Total number of job postings recorded in that location
+  - name: monthly_summary
+    description: Monthly summary of job postings with counts and averages
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: month
+        description: Calendar month and year of the job postings
+        data_tests:
+          - not_null
+          - unique
+      - name: total_postings
+        description: Total number of job postings recorded for that month
+      - name: remote_postings
+        description: Total number of job postings that are remote for that month
+      - name: pct_remote
+        description: Percentage of job postings that are remote for that month
